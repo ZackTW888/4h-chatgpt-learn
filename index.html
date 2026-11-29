@@ -254,6 +254,16 @@ footer a{color:inherit}
 .pv-actions{display:flex;flex-wrap:wrap;gap:8px}
 .copy.ghost{background:var(--card);color:var(--head);border:1.5px solid var(--brand);text-decoration:none}
 
+/* second step: follow-ups & supplements inside the prompt panel */
+.pv-next{display:flex;flex-direction:column;gap:12px;border-top:2px dashed var(--line);padding-top:14px}
+.pv-next:empty{display:none}
+.nx-h{font-size:15px;color:var(--muted)}
+.nx-h b{display:inline-block;background:var(--brand);color:#FFFFFF;border-radius:999px;padding:0 10px;margin-right:8px;font-size:14px}
+.nx-t{font-weight:700;color:var(--head);font-size:15px}
+.nx-g ul{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.nx-g li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;background:var(--card);border-radius:10px;padding:8px 8px 8px 12px;font-size:15px;line-height:1.6}
+.nx-g li .copy.sm{padding:4px 10px;font-size:13px}
+
 /* ATM example rows (matches the deck) */
 .atmrows{display:flex;flex-direction:column;gap:10px}
 .arow{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px}
@@ -312,7 +322,10 @@ footer a{color:inherit}
   .pv-head{flex-wrap:wrap}
   .pv-toggle{display:inline-flex;align-items:center;margin-left:auto;border:0;background:transparent;color:var(--head);font-weight:700;font-size:15px;min-height:44px;padding:0 4px;text-decoration:underline;cursor:pointer}
   .wiz-right .pv-out{max-height:3.7em;overflow:hidden;padding:8px 12px;font-size:15px;line-height:1.85;-webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent)}
-  .wiz-right.open .pv-out{max-height:48vh;overflow:auto;-webkit-mask-image:none;mask-image:none}
+  .wiz-right.open{max-height:78vh;overflow:auto}
+  .wiz-right .pv-next{display:none}
+  .wiz-right.open .pv-next{display:flex}
+  .wiz-right.open .pv-out{max-height:none;overflow:visible;-webkit-mask-image:none;mask-image:none}
   .pv-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
   .pv-actions .copy{justify-content:center;min-height:44px}
   .pv-actions [data-reset]{display:none}
@@ -484,6 +497,7 @@ footer a{color:inherit}
           <a class="copy ghost" href="https://chatgpt.com/" target="_blank" rel="noopener" data-copy-from="wz-atm-txt"><svg width="18" height="18"><use href="#i-gpt"/></svg><span class="lg">複製並開啟 ChatGPT</span><span class="sh">開 ChatGPT</span></a>
           <button class="copy ghost" type="button" data-reset="wz-atm">重新選</button>
         </div>
+        <div class="pv-next" aria-live="polite"></div>
         <textarea id="wz-atm-txt" hidden></textarea>
       </aside>
     </div>
@@ -534,6 +548,7 @@ footer a{color:inherit}
           <a class="copy ghost" href="https://chatgpt.com/" target="_blank" rel="noopener" data-copy-from="wz-img-txt"><svg width="18" height="18"><use href="#i-gpt"/></svg><span class="lg">複製並開啟 ChatGPT</span><span class="sh">開 ChatGPT</span></a>
           <button class="copy ghost" type="button" data-reset="wz-img">重新選</button>
         </div>
+        <div class="pv-next" aria-live="polite"></div>
         <textarea id="wz-img-txt" hidden></textarea>
       </aside>
     </div>
@@ -550,12 +565,6 @@ footer a{color:inherit}
         <div class="atmline"><span class="badge">M</span><p>A4 直式、活潑可愛、重點色 #E85D5D、大標題用活動名稱並列出時間地點費用、人物用 AI 虛擬孩子、文字繁體中文不可有錯字。</p></div>
       </div>
     </div>
-  </section>
-
-  <section>
-    <h3>只改要改的地方</h3>
-    <p class="sub">圖畫好了，用這幾句修，不用整張重畫。</p>
-    <div class="prompts" id="fixes"></div>
   </section>
 
   <section>
@@ -582,7 +591,7 @@ footer a{color:inherit}
 
   <section>
     <h3>ADDIE 五個步驟</h3>
-    <p class="sub">從「誰來上課」想到「怎麼知道他學會了」，最後再加上延伸追問和補充資料。</p>
+    <p class="sub">從「誰來上課」想到「怎麼知道他學會了」。教案出來後，右邊還有追問和補充資料可以接著用。</p>
     <div class="addie">
       <div class="soft"><span class="L">A</span><h4>分析</h4><p>會員幾年級、幾個人、有沒有經驗</p></div>
       <div class="soft"><span class="L">D</span><h4>設計</h4><p>學完要會什麼，對應哪個四健精神</p></div>
@@ -594,7 +603,7 @@ footer a{color:inherit}
 
   <section>
     <h3>用 ADDIE 按出你的教案指令</h3>
-    <p class="sub">五個階段依序按選項，右邊會組成一份完整的教案指令。</p>
+    <p class="sub">五個階段依序按選項，右邊會組成一份完整的教案指令；下方是拿到教案後的追問和補充資料。</p>
     <div class="wiz" id="wz-addie">
       <div class="wiz-left"></div>
       <aside class="wiz-right" aria-label="即時指令">
@@ -605,6 +614,7 @@ footer a{color:inherit}
           <a class="copy ghost" href="https://chatgpt.com/" target="_blank" rel="noopener" data-copy-from="wz-addie-txt"><svg width="18" height="18"><use href="#i-gpt"/></svg><span class="lg">複製並開啟 ChatGPT</span><span class="sh">開 ChatGPT</span></a>
           <button class="copy ghost" type="button" data-reset="wz-addie">重新選</button>
         </div>
+        <div class="pv-next" aria-live="polite"></div>
         <textarea id="wz-addie-txt" hidden></textarea>
       </aside>
     </div>
@@ -691,9 +701,9 @@ footer a{color:inherit}
       out=root.querySelector('.pv-out'), txt=document.getElementById(id+'-txt'), prog=root.querySelector('.prog');
     let st={};
     const aside=root.querySelector('.wiz-right');
-    const tg=document.createElement('button'); tg.type='button'; tg.className='pv-toggle'; tg.setAttribute('aria-expanded','false'); tg.textContent='展開看完整指令';
+    const tg=document.createElement('button'); tg.type='button'; tg.className='pv-toggle'; tg.setAttribute('aria-expanded','false'); tg.textContent='展開指令與追問';
     root.querySelector('.pv-head').appendChild(tg);
-    tg.addEventListener('click',()=>{const o=aside.classList.toggle('open'); tg.setAttribute('aria-expanded',o); tg.textContent=o?'收合':'展開看完整指令';});
+    tg.addEventListener('click',()=>{const o=aside.classList.toggle('open'); tg.setAttribute('aria-expanded',o); tg.textContent=o?'收合':'展開指令與追問';});
     const phone=()=>matchMedia('(max-width:820px)').matches;
     const optsOf=s=>(typeof s.options==='function'?s.options(st):s.options||[]).map(o=>typeof o==='string'?{label:o,value:o}:o);
     const fieldsOf=s=>s.fields?s.fields(st):[];
@@ -746,6 +756,8 @@ footer a{color:inherit}
       prog.textContent=d===n?'全部完成 ✓':`完成 ${d} / ${n} 步`;
       const raw=cfg.build({st,get,V,F});
       out.innerHTML=esc(raw).replace(/\u0001([^\u0002]*)\u0002/g,'<span class="v">$1</span>').replace(/\u0003([^\u0004]*)\u0004/g,'<span class="ph">$1</span>');
+      if(cfg.next){const n=cfg.next({st,get}), nx=root.querySelector('.pv-next'), card=(t,i)=>`<li><span>${esc(t)}</span><button class="copy sm" type="button" data-copy="${esc(t)}"><svg width="16" height="16"><use href="#i-copy"/></svg>複製</button></li>`;
+        nx.innerHTML=`<div class="nx-h"><b>第二步</b>拿到 AI 的回答後，接著貼這些</div><div class="nx-g"><span class="nx-t">建議追問</span><ul>${n.ask.map(card).join('')}</ul></div><div class="nx-g"><span class="nx-t">應補充資料</span><ul>${n.add.map(card).join('')}</ul></div>`;}
       txt.value=raw.replace(/[\u0001\u0002]/g,'').replace(/\u0003[^\u0004]*\u0004/g,'＿＿');
     }
     left.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;
@@ -822,6 +834,16 @@ footer a{color:inherit}
     ['用 ATM 寫招募貼文','擅長社群宣傳的農會推廣人員','招募四健新會員的臉書貼文','突顯「從做中學」與四健精神，給三個標題']
   ];
   seg('#atm-ex',i=>{const e=EX[i];$('#atm-rows').innerHTML=[['A','角色',e[1],''],['T','目標',e[2],' t'],['M','方法',e[3],'']].map(r=>`<div class="arow${r[3]}"><span class="L">${r[0]}</span><div class="B"><small>${r[1]}</small><p>${esc(r[2])}</p></div></div>`).join('');});
+  const NEXT_ATM={
+    notice:{ask:['改成長輩也看得懂的口語版本。','再給一個 50 字內的精簡版。','站在家長的角度，指出 3 個可能的疑問。','保留內容，語氣再親切一點，加上表情符號。'],
+      add:['補充下雨時的備案說明。','補充 3 個家長常問的問題和回答。','補充出發前的安全提醒，條列 3 點。','補充報名表需要填的欄位。']},
+    food:{ask:['保留第二個活動，改成下雨天在室內也能進行。','請站在家長和國中會員的角度，各指出 3 個可能的疑問。','把流程縮成 20 分鐘的版本。','開始前，先問我 3 個你需要知道的問題。'],
+      add:['列出每個農業知識的依據，不確定的地方請標註，我會再查證。','補充一張給會員填的學習單。','推薦 3 本相關的繪本或影片，註明出處。','補充活動需要的材料清單和預算。']},
+    recruit:{ask:['三個標題中，哪一個最吸引家長？說明理由。','改寫成 LINE 群組版本，150 字內。','加上 5 個適合的 hashtag。','換成國中生自己會想看的語氣再寫一版。'],
+      add:['補充一句話介紹四健會的手、腦、心、身精神。','補充會員心得的寫法範例（不用真實姓名）。','補充報名方式與聯絡窗口的寫法。','補充一張搭配貼文的海報繪圖指令。']},
+    trip:{ask:['每個景點步行 10 分鐘內，請調整行程。','預算降到每人 400 元，要怎麼改？','如果下雨，給我一份備案行程。','站在家長的角度，指出 3 個可能擔心的地方。'],
+      add:['用搜尋查開放時間、票價與交通，附上來源。','補充緊急聯絡與就近醫院的欄位。','補充給家長的行前通知，150 字內。','補充分組名單與帶隊分工表的格式。']}
+  };
   const EXTRA=[
     {label:'開始前，先問我 3 個問題',value:'開始前，先問我 3 個你需要知道的問題。'},
     {label:'開啟搜尋查開放時間與交通',value:'請用搜尋查開放時間、票價與交通方式，並附上來源。'},
@@ -842,7 +864,7 @@ footer a{color:inherit}
     s+= get('len') ? `，${V('len','')}。` : '。';
     if(st.ex.length) s+='\n'+st.ex.join('\n');
     return s;
-  }});
+  },next:({st})=>NEXT_ATM[st.sc]||NEXT_ATM.notice});
   promptCards('#followups',[
     ['讓 AI 先問你','開始前，先問我 3 個你需要知道的問題。'],
     ['只改一部分','保留第二個活動，改成下雨天在室內也能進行。'],
@@ -857,7 +879,7 @@ footer a{color:inherit}
     {name:'食農知識圖卡',ratio:'4:5 直式',goal:'讓孩子看得懂、記得住',f:[['主題','一粒米的旅行'],['呈現方式','四格流程：插秧、成長、收割、碾米'],['給誰看','國小中年級會員']]},
     {name:'成果紀錄封面',ratio:'16:9 橫式',goal:'有成就感、適合放進成果報告',f:[['作業組名稱','米食作業組'],['學期主題','從一粒米開始'],['一句標語','我們親手種出的第一碗飯']]}
   ];
-  const COLORS=[['草莓紅','#E85D5D'],['稻穗金','#E8B04A'],['嫩芽綠','#5BAA5B'],['天空藍','#4A90D9'],['效能紫','#603E8D']];
+  const COLORS=[['草莓紅','#E04B4B'],['南瓜橘','#F08A24'],['稻穗金','#E3B23C'],['嫩芽綠','#8CC63F'],['茶園綠','#2F7D4A'],['沃土棕','#8B5A2B'],['晴空藍','#4A9FD8']];
   Wizard('wz-img',{steps:[
     {id:'type',title:'選圖的類型',hint:'比例會自動帶進指令',options:TYPES.map((T,i)=>({label:`${T.name}（${T.ratio.split('（')[0]}）`,value:String(i)})),resets:['f']},
     {id:'f',title:'改成你的活動內容',hint:'已經放了範例，直接改字就好',type:'fields',fields:st=>st.type!==''?TYPES[+st.type].f:[],empty:'先選圖的類型，這裡會出現要填的欄位'},
@@ -879,13 +901,10 @@ footer a{color:inherit}
     st.ex.forEach(x=>lines.push(x));
     const title=T?(+st.type===1?'活動通知':F(v[0],T.f[0][0])):'\u0003標題\u0004';
     return `你是擅長親子活動的平面設計師，我要做一張「${title}」${T?T.name:'\u0003圖的類型\u0004'}，${T?T.goal:'讓大家想看'}。請依照：\n`+lines.map((l,i)=>`${i+1}. ${l}`).join('\n');
+  },next:({st})=>{const k=st.type===''?0:+st.type;return {
+    ask:['標題字改成＿＿＿，其他都不要動。','同一張圖改成 1:1 的 LINE 版本。','整體色調再明亮一点。'.replace('点','點'),'圖上的日期和費用有錯字，請改成＿＿＿，其他不要動。'],
+    add:[['補充一段 80 字的臉書貼文，搭配這張海報。','在下方留白，補上報名 QR Code 的位置。'],['補充一段 LINE 通知文字，搭配這張圖卡。','補充一行「有問題請洽＿＿」的聯絡資訊位置。'],['補充每一格的知識說明文字，給國小生看。','列出圖中知識的依據，不確定的地方請標註。'],['補充成果報告的目錄建議。','補充一段 100 字的學期成果摘要。']][k].concat(['用同樣風格，再做一張 16:9 的簡報封面。'])};
   }});
-  promptCards('#fixes',[
-    ['只換標題','標題字改成＿＿＿，其他都不要動。'],
-    ['換尺寸','同一張圖改成 1:1 的 LINE 版本。'],
-    ['調色調','整體色調再明亮一點。'],
-    ['修錯字','圖上的日期和費用有錯字，請改成＿＿＿，其他不要動。']
-  ]);
 
   /* 04 ADDIE wizard + Canvas actions */
   Wizard('wz-addie',{steps:[
@@ -899,11 +918,7 @@ footer a{color:inherit}
     {id:'time',phase:['I','實施','怎麼上？'],title:'一堂課多久',options:['45 分鐘','90 分鐘','半天（約 3 小時）']},
     {id:'place',phase:['I','實施','怎麼上？'],title:'上課地點',options:['教室','戶外田區','室內外都有']},
     {id:'way',phase:['I','實施','怎麼上？'],title:'進行方式',multi:true,optional:true,options:['分組進行','小老師帶領','準備雨天備案','邀請家長陪同']},
-    {id:'eval',phase:['E','評鑑','怎麼知道學會了？'],title:'確認學習成效',multi:true,options:['學習單檢核','作品成果發表','3L 回顧','家長回饋表','作業簿紀錄']},
-    {id:'fq',phase:['+','延伸','讓教案更完整'],title:'相關追問',hint:'教案寫完後，請 AI 再多做的事',multi:true,optional:true,custom:'還想追問什麼？',
-      options:[{label:'家長可能的疑問',value:'列出家長可能的 3 個疑問和回答'},{label:'檢查安全風險',value:'檢查活動的安全風險並補上預防方式'},{label:'改一個不同年級版',value:'另外改一個高一個年級的版本'},{label:'課後討論題',value:'設計 3 題課後討論問題'},{label:'還能加強的地方',value:'指出這份教案還可以加強的地方'}]},
-    {id:'ref',phase:['+','延伸','讓教案更完整'],title:'建議補充資料',hint:'請 AI 推薦可以一起用的資料',multi:true,optional:true,custom:'還需要什麼資料？',
-      options:['適合的繪本或影片','農業改良場或農業部的公開資料','可以帶會員參訪的地點','家長在家能一起做的延伸活動','相關的節氣與在地農產知識']}
+    {id:'eval',phase:['E','評鑑','怎麼知道學會了？'],title:'確認學習成效',multi:true,options:['學習單檢核','作品成果發表','3L 回顧','家長回饋表','作業簿紀錄']}
   ],build:({get,V})=>{
     const way=get('way');
     return `你是熟悉食農教育的四健指導員，請用 Canvas，依照 ADDIE 教學設計架構，幫我寫一份「${V('topic','主題')}」作業組教案。
@@ -912,9 +927,10 @@ footer a{color:inherit}
 【D 發展】請產出：${V('dev','教材')}。
 【I 實施】一堂課 ${V('time','時間長度')}，在${V('place','地點')}進行${way?'，'+V('way',''):''}。
 【E 評鑑】用${V('eval','評鑑方式')}確認學習成效。
-請用標題分段，活動流程用表格列出。${get('fq')?`
-【延伸追問】教案完成後，也請幫我：${V('fq','')}。`:''}${get('ref')?`
-【建議補充資料】請另外列出${V('ref','')}，並註明出處，我會再查證。`:''}`;
+請用標題分段，活動流程用表格列出。`;
+  },next:({get})=>{const t=get('topic')||'這個主題';return {
+    ask:['站在家長的角度，列出 3 個可能的疑問和回答。','檢查活動的安全風險，並在教案裡補上預防方式。','另外改一個高一個年級的版本，用詞和活動難度都要調整。','設計 3 題課後討論問題，放在教案最後。','把整份教案縮成 45 分鐘，保留動手做的部分。'],
+    add:[`推薦 3 本和「${t}」相關、適合會員的繪本或影片，註明出處。`,`列出可參考的農業改良場或農業部公開資料，並附網址。`,`補充 2 個家長在家能和孩子一起做的延伸活動。`,`補充和「${t}」相關的節氣與在地農產知識，不確定的地方請標註。`,'在教案最後附一張學習單，有觀察紀錄格和一題心得。']};
   }});
 
   const ACT=[

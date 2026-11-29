@@ -265,6 +265,10 @@ footer a{color:inherit}
 .nbs .eg{margin-top:auto;background:var(--mist);border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.7}
 .nbs .eg ul{margin:6px 0 0;padding-left:18px}
 .nbs .x{color:var(--muted);text-decoration:line-through}
+.links{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.lk{display:inline-flex;align-items:center;min-height:36px;padding:4px 12px;border-radius:999px;background:var(--brand);color:#FFFFFF;font-weight:700;font-size:14px;text-decoration:none}
+.lk:hover{filter:brightness(1.1)}
+@media (pointer:coarse){.lk{min-height:44px}}
 .path{display:inline-block;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:1px 10px;font-weight:700;color:var(--head);font-size:13px}
 .nx-g li.nc{grid-template-columns:1fr}
 .nx-g li.nc::before{content:"＋ ";color:var(--head);font-weight:700}
@@ -684,9 +688,13 @@ footer a{color:inherit}
     <p class="sub">範例主題：四健米食文化營隊</p>
     <div class="nbsteps">
       <div class="nbs"><h4><b>1</b>建「活動主題」筆記本</h4><p>按「＋ 建立新的筆記本」，一本只放一個活動主題。</p><div class="eg">✓「四健米食文化營隊」<br><span class="x">「四健會所有資料」</span>主題太散，AI 抓不到重點</div></div>
-      <div class="nbs"><h4><b>2</b>加入參考資料</h4><p>到中華民國四健會協會網站找參考教案，網址、PDF、影片都能當來源。</p><div class="eg"><span class="path">四健會協會 › 農水文化及水田 › 教材推廣</span><ul><li>四健參考教案（網址或 PDF）</li><li>往年營隊計畫書（先去識別）</li><li>改良場栽培手冊、食農影片</li></ul></div></div>
+      <div class="nbs"><h4><b>2</b>加入參考資料</h4><p>到中華民國四健會協會網站找參考教案，再加上計畫書、栽培手冊和影片。網址、PDF、影片都能當來源。</p><div class="eg"><span class="path">四健會協會 › 農水文化及水田 › 教材推廣</span><div class="links">
+        <a class="lk" href="camp-plan-sample.html" target="_blank" rel="noopener">營隊計畫書範例 ↗</a>
+        <a class="lk" href="https://kmweb.moa.gov.tw/" target="_blank" rel="noopener">改良場栽培手冊 ↗</a>
+        <a class="lk" href="https://fae.moa.gov.tw/" target="_blank" rel="noopener">食農教育教材 ↗</a>
+        <a class="lk" href="https://www.youtube.com/results?search_query=%E9%A3%9F%E8%BE%B2%E6%95%99%E8%82%B2+%E7%A8%BB%E7%B1%B3" target="_blank" rel="noopener">食農影片 ↗</a></div></div></div>
       <div class="nbs"><h4><b>3</b>依照簡報大綱，問答三輪</h4><p>在對話區照下方的三題問，每題回答下方按「儲存至記事」。</p><div class="eg">問完三輪 → 記事 ⋮ →「將所有記事轉換為來源」，只勾記事和重點教案</div></div>
-      <div class="nbs"><h4><b>4</b>輸出營隊教學簡報</h4><p>工作室 → 簡報 ✏️ → 貼上下方組好的指令 → 生成。</p><div class="eg">「對象國小生，活潑童趣風、稻穗金配色，重點活動流程時間表。」</div></div>
+      <div class="nbs"><h4><b>4</b>輸出營隊教學簡報</h4><p>工作室 → 簡報 ✏️ → 貼上下方組好的指令 → 生成。</p><div class="eg">「對象國小生，活潑童趣風、稻穗金配色，重點步驟圖解。」</div></div>
     </div>
   </section>
 
@@ -840,7 +848,7 @@ footer a{color:inherit}
       const raw=cfg.build({st,get,V,F});
       out.innerHTML=esc(raw).replace(/\u0001([^\u0002]*)\u0002/g,'<span class="v">$1</span>').replace(/\u0003([^\u0004]*)\u0004/g,'<span class="ph">$1</span>');
       if(cfg.meter){const c=[...raw.replace(/[\u0001-\u0004\s]/g,'')].length; prog.textContent+=` ・ ${c} 字${c>36?'（偏長）':''}`;}
-      if(cfg.next){const n=cfg.next({st,get}), nx=root.querySelector('.pv-next'), card=t=>typeof t==='object'?`<li class="nc"><span>${esc(t.t)}</span></li>`:`<li><span>${esc(t)}</span><button class="copy sm" type="button" data-copy="${esc(t)}"><svg width="16" height="16"><use href="#i-copy"/></svg>複製</button></li>`;
+      if(cfg.next){const n=cfg.next({st,get}), nx=root.querySelector('.pv-next'), card=t=>typeof t==='object'?(t.href?`<li><span>${esc(t.t)}</span><a class="copy sm ghost" href="${esc(t.href)}" target="_blank" rel="noopener">${esc(t.lk||'開啟')} ↗</a></li>`:`<li class="nc"><span>${esc(t.t)}</span></li>`):`<li><span>${esc(t)}</span><button class="copy sm" type="button" data-copy="${esc(t)}"><svg width="16" height="16"><use href="#i-copy"/></svg>複製</button></li>`;
         nx.innerHTML=`<div class="nx-h"><b>${n.badge||'第二步'}</b>${esc(n.head||'拿到 AI 的回答後，接著貼這些')}</div><div class="nx-g"><span class="nx-t">${esc(n.askT||'建議追問')}</span><ul>${n.ask.map(card).join('')}</ul></div><div class="nx-g"><span class="nx-t">${esc(n.addT||'應補充資料')}</span><ul>${n.add.map(card).join('')}</ul></div>`;}
       txt.value=raw.replace(/[\u0001\u0002]/g,'').replace(/\u0003[^\u0004]*\u0004/g,'＿＿');
     }
@@ -1025,21 +1033,26 @@ footer a{color:inherit}
   ];
   $('#actions').innerHTML=ACT.map(x=>`<div class="action"><div class="hd"><svg width="26" height="26"><use href="#${x[0]}"/></svg><h4 style="margin:0;font-family:var(--f-head);font-weight:400;color:var(--head);font-size:20px">${x[1]}</h4></div><dl><dt>怎麼做</dt><dd>${x[2]}</dd><dt>用在</dt><dd>${x[3]}</dd></dl><div class="say"><span class="mini-label">可以這樣說</span><p>「${x[4]}」</p><button class="copy sm" type="button" data-copy="${esc(x[4])}"><svg width="16" height="16"><use href="#i-copy"/></svg>複製</button></div></div>`).join('');
   /* 05 Notebook wizard */
+  const NB_YT={"四健米食文化營隊": "稻米", "蔬菜種植一日營": "蔬菜種植", "草莓農場體驗營": "草莓", "水田生態探索營": "水田生態", "農村生活兩天一夜": "農村體驗"};
   const NB_TOPIC=['四健米食文化營隊','蔬菜種植一日營','草莓農場體驗營','水田生態探索營','農村生活兩天一夜'];
   Wizard('wz-nb',{meter:true,steps:[
     {id:'topic',title:'活動主題',hint:'和你的筆記本名稱一樣',options:NB_TOPIC,custom:'自己的營隊主題'},
     {id:'aud',title:'對象',hint:'誰會看這份簡報？',options:['國小生','國中生','國小到國中混齡','親子家庭','指導員夥伴']},
     {id:'sty',title:'風格',hint:'整體設計調性',options:['活潑童趣','繪本插畫','清新自然','扁平資訊圖','照片紀實']},
     {id:'col',title:'主色',hint:'拖拉滑桿調色，或點下面的農業色',type:'color',options:COLORS.map(c=>({label:c[0],value:c[1],sw:c[1]}))},
-    {id:'foc',title:'內容重點',hint:'這份簡報最要講清楚什麼？',options:['活動流程時間表','分組與分工','安全守則','學習單與評量','四健精神連結']},
-    {id:'img',title:'圖像',optional:true,options:['田園實景照','手繪插圖','扁平小圖示']}
+    {id:'foc',title:'內容重點',hint:'教學簡報要用哪種方式帶學員？',options:['學習目標先行','情境故事導入','步驟圖解','互動提問','分組任務卡','重點回顧小測驗']}
   ],build:({st,get,V})=>{
     const hex=get('col'), nm=(COLORS.find(c=>c[1]===hex)||[])[0];
     const col=hex?'\u0001'+(nm||hex)+'\u0002':'\u0003主色\u0004';
-    return `對象${V('aud','對象')}，${V('sty','風格')}風、${col}配色，${get('img')?'配'+V('img','')+'，':''}重點${V('foc','內容重點')}。`;
-  },next:({get})=>{const t=get('topic')||'這個營隊',a=get('aud')||'會員';return {badge:'先做',head:'生成簡報前，先在對話區問這三輪，存成記事',askT:'問答三輪（依簡報大綱）',addT:'應補充資料（加入來源）',
+    return `對象${V('aud','對象')}，${V('sty','風格')}風、${col}配色，重點${V('foc','內容重點')}。`;
+  },next:({get})=>{const t=get('topic')||'這個營隊',a=get('aud')||'會員',ytk='食農教育 '+(NB_YT[t]||t.replace(/營隊|一日營|體驗營|探索營|兩天一夜/g,''));return {badge:'先做',head:'生成簡報前，先在對話區問這三輪，存成記事',askT:'問答三輪（依簡報大綱）',addT:'應補充資料（加入來源）',
     ask:[`Q1：根據來源，整理「${t}」的營隊目標和 3 個核心學習重點，並標出出處。`,`Q2：依照「開場、主題活動、分組實作、成果分享」的簡報大綱，排出適合${a}的活動流程與時間。`,`Q3：列出這個營隊的安全守則、雨天備案和要準備的材料，並標出出處。`],
-    add:[{t:'中華民國四健會協會「農水文化及水田 › 教材推廣」的參考教案'},{t:'往年的營隊計畫書與成果報告（先去識別）'},{t:'農業改良場的栽培手冊或食農教育 PDF'},{t:'相關的 YouTube 教學影片網址'},'請根據所有來源，補充這個營隊還缺少的資料，並標出出處。']};
+    add:[{t:'中華民國四健會協會「農水文化及水田 › 教材推廣」的參考教案'},
+      {t:'往年營隊計畫書（先去識別）：沒有的話先用這份範例',href:'camp-plan-sample.html',lk:'開啟範例'},
+      {t:'改良場栽培手冊：到農業知識入口網搜尋作物名稱',href:'https://kmweb.moa.gov.tw/',lk:'開啟'},
+      {t:'食農教育教案與教材：農業部食農教育資訊整合平臺',href:'https://fae.moa.gov.tw/',lk:'開啟'},
+      {t:`食農影片：YouTube 搜尋「${ytk}」`,href:'https://www.youtube.com/results?search_query='+encodeURIComponent(ytk),lk:'搜尋'},
+      '請根據所有來源，補充這個營隊還缺少的資料，並標出出處。']};
   }});
 })();
 </script>

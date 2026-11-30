@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>四健米食文化營隊計畫書（範例）</title>
 <meta name="description" content="已去識別的四健營隊計畫書範例，可直接當作 Gemini Notebook 的來源。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&display=swap">
 <style>
 :root{--bg:#FBFAFE;--mist:#EFEAF7;--card:#FFFFFF;--line:#E3DBF0;--ink:#2E2640;--muted:#655C78;--head:#603E8D;--spark:#FFF4D6;color-scheme:light}
 @media (prefers-color-scheme:dark){:root{--bg:#17121F;--mist:#231B30;--card:#211A2C;--line:#3A2F4C;--ink:#ECE6F5;--muted:#ADA2C2;--head:#CDB6F2;--spark:#3A3020;color-scheme:dark}}
@@ -24,9 +27,26 @@ th{background:var(--mist);color:var(--head)}
 tr:last-child td{border-bottom:0}
 td.n{font-variant-numeric:tabular-nums;text-align:right}
 .note{background:var(--mist);border-radius:12px;padding:12px 16px;font-size:15px}
+.dl{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px));z-index:5;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:999px;background:#603E8D;color:#FFFFFF;font-weight:700;font-size:15px;text-decoration:none;box-shadow:0 4px 14px rgba(40,20,70,.25)}
+.dl:hover{background:#4E3275}
+.dl svg{flex:none}
+main{padding-top:72px}
+@media print{
+  .dl{display:none}
+  :root{--bg:#FFFFFF;--card:#FFFFFF;--ink:#2E2640;--muted:#655C78;--head:#603E8D;--mist:#EFEAF7;--line:#E3DBF0;--spark:#FFF4D6}
+  body{font-size:12pt}
+  main{padding:0;max-width:none}
+  h2{break-after:avoid}
+  tr,.note,li{break-inside:avoid}
+  td:first-child{white-space:nowrap}
+  .tbl{overflow:visible}
+  table{min-width:0}
+}
+@page{size:A4;margin:16mm 16mm 18mm}
 </style>
 </head>
 <body>
+<a class="dl" href="camp-plan-sample.pdf" download="四健米食文化營隊計畫書_範例.pdf" target="_blank" rel="noopener" aria-label="下載成 PDF"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>下載 PDF</a>
 <main>
   <span class="tag">範例文件・已去識別</span>
   <h1>四健米食文化營隊 活動計畫書</h1>

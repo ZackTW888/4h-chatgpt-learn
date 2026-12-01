@@ -297,6 +297,13 @@ footer a{color:inherit}
 .arow .B p{font-size:clamp(17px,2.4vw,22px)}
 @media (max-width:560px){.arow{grid-template-columns:60px minmax(0,1fr)}.arow .L{font-size:30px;min-height:72px}}
 
+/* "其他" free-input row on every option step */
+.other{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;border:1.5px dashed var(--line);border-radius:12px;overflow:hidden;background:var(--bg)}
+.other label{padding:0 12px;font-weight:700;color:var(--muted);font-size:15px;align-self:stretch;display:flex;align-items:center;background:var(--mist)}
+.other input[type=text]{border:0;border-radius:0;background:transparent;min-width:0}
+.other.on{border-style:solid;border-color:var(--brand)}
+.other.on label{background:var(--brand);color:var(--on-brand)}
+
 /* drag color picker */
 .cpick{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:center}
 .cprev{width:72px;height:72px;border-radius:18px;border:1px solid var(--line)}
@@ -831,7 +838,7 @@ footer a{color:inherit}
           body=os.length?`<div class="opts">${os.map((o,k)=>{const on=s.multi?st[s.id].includes(o.value):st[s.id]===o.value;
             return `<button type="button" class="opt${s.multi?' multi':''}" data-s="${s.id}" data-i="${k}" aria-pressed="${on}">${o.sw?`<i class="sw" style="background:${o.sw}"></i>`:''}${esc(o.label)}</button>`;}).join('')}</div>`
             :`<p class="sub" style="margin:0">${esc(s.empty||'先完成上一步，這裡就會出現選項')}</p>`;
-          if(s.custom&&os.length) body+=`<input type="text" id="${id}-c-${s.id}" data-c="${s.id}" placeholder="${esc(s.custom)}" value="${esc(st['_c_'+s.id])}">`;
+          if(!s.noOther&&os.length) body+=`<div class="other${st['_c_'+s.id].trim()?' on':''}"><label for="${id}-c-${s.id}">其他</label><input type="text" id="${id}-c-${s.id}" data-c="${s.id}" placeholder="${esc(s.custom||(s.multi?'還想加什麼？自己寫':'都不合適？自己寫'))}" value="${esc(st['_c_'+s.id])}"></div>`;
         }
         html+=`<div class="st" data-st="${s.id}"><div class="st-h"><span class="st-n">${i+1}</span><span class="st-t">${esc(s.title)}${s.optional?'<small>可略過</small>':''}${s.multi?'<small>可多選</small>':''}</span></div>${s.hint?`<div class="st-hint">${esc(s.hint)}</div>`:''}${body}</div>`;
       });
@@ -863,7 +870,7 @@ footer a{color:inherit}
         setTimeout(()=>window.scrollTo({top,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}),120);}}
     });
     left.addEventListener('input',e=>{const t=e.target;
-      if(t.dataset.c){st['_c_'+t.dataset.c]=t.value; if(t.value.trim()){const s=cfg.steps.find(x=>x.id===t.dataset.c); if(!s.multi){st[s.id]=''; left.querySelectorAll(`[data-st="${s.id}"] .opt`).forEach(x=>x.setAttribute('aria-pressed','false'));}} refresh();}
+      if(t.dataset.c){st['_c_'+t.dataset.c]=t.value; t.parentElement.classList.toggle('on',!!t.value.trim()); if(t.value.trim()){const s=cfg.steps.find(x=>x.id===t.dataset.c); if(!s.multi){st[s.id]=''; left.querySelectorAll(`[data-st="${s.id}"] .opt`).forEach(x=>x.setAttribute('aria-pressed','false'));}} refresh();}
       else if(t.dataset.f!=null){st[t.dataset.s][+t.dataset.f]=t.value; refresh();}
       else if(t.dataset.cl){const sid=t.dataset.s, box=left.querySelector(`[data-cp="${sid}"]`), hsl=st['_hsl_'+sid];
         if(t.dataset.cl==='x'){const v=t.value.trim(); if(!/^#?[0-9a-f]{6}$/i.test(v)) return; const h=(v[0]==='#'?v:'#'+v).toUpperCase(); st[sid]=h; const n=hexToHsl(h); hsl[0]=n[0];hsl[1]=n[1];hsl[2]=n[2]; box.querySelector('.hue').value=n[0]; box.querySelector('.lig').value=n[2];}
@@ -943,10 +950,10 @@ footer a{color:inherit}
     {label:'用國小生聽得懂的話',value:'用國小學生聽得懂的話來寫。'}
   ];
   Wizard('wz-atm',{steps:[
-    {id:'sc',title:'選情境',hint:'前三個是課堂範例，第四個用來排行程',options:Object.keys(SC).map(k=>({label:SC[k].name,value:k})),resets:['a','t','aud','pts']},
-    {id:'a',title:'A 角色',hint:'請 AI 扮演誰？',options:st=>st.sc?SC[st.sc].A:[],custom:'或自己寫一個角色'},
-    {id:'t',title:'T 目標',hint:'要完成什麼？',options:st=>st.sc?SC[st.sc].T:[],custom:'或寫你自己的活動'},
-    {id:'aud',title:'M 方法｜對象',hint:'寫給誰看？給誰用？',options:st=>st.sc?SC[st.sc].U:[],custom:'或自己寫對象'},
+    {id:'sc',noOther:true,title:'選情境',hint:'前三個是課堂範例，第四個用來排行程',options:Object.keys(SC).map(k=>({label:SC[k].name,value:k})),resets:['a','t','aud','pts']},
+    {id:'a',title:'A 角色',hint:'請 AI 扮演誰？',options:st=>st.sc?SC[st.sc].A:[],custom:'自己寫一個角色'},
+    {id:'t',title:'T 目標',hint:'要完成什麼？',options:st=>st.sc?SC[st.sc].T:[],custom:'寫你自己的活動'},
+    {id:'aud',title:'M 方法｜對象',hint:'寫給誰看？給誰用？',options:st=>st.sc?SC[st.sc].U:[],custom:'自己寫對象'},
     {id:'pts',title:'M 方法｜內容要點',hint:'一定要寫進去的東西',multi:true,options:st=>st.sc?SC[st.sc].P:[],custom:'還要加什麼？'},
     {id:'fmt',title:'M 方法｜格式',hint:'用什麼樣子呈現？',options:['LINE 訊息','表格','條列重點','臉書貼文','一段完整文字']},
     {id:'len',title:'M 方法｜長度與語氣',multi:true,optional:true,options:['語氣親切','150 字內','300 字內','給三個標題選擇','加上表情符號']},
@@ -973,7 +980,7 @@ footer a{color:inherit}
   ];
   const COLORS=[['草莓紅','#E04B4B'],['南瓜橘','#F08A24'],['稻穗金','#E3B23C'],['嫩芽綠','#8CC63F'],['茶園綠','#2F7D4A'],['沃土棕','#8B5A2B'],['晴空藍','#4A9FD8']];
   Wizard('wz-img',{steps:[
-    {id:'type',title:'選圖的類型',hint:'比例會自動帶進指令',options:TYPES.map((T,i)=>({label:`${T.name}（${T.ratio.split('（')[0]}）`,value:String(i)})),resets:['f']},
+    {id:'type',noOther:true,title:'選圖的類型',hint:'比例會自動帶進指令',options:TYPES.map((T,i)=>({label:`${T.name}（${T.ratio.split('（')[0]}）`,value:String(i)})),resets:['f']},
     {id:'f',title:'改成你的活動內容',hint:'已經放了範例，直接改字就好',type:'fields',fields:st=>st.type!==''?TYPES[+st.type].f:[],empty:'先選圖的類型，這裡會出現要填的欄位'},
     {id:'style',title:'選風格',options:['活潑可愛','溫暖水彩','扁平插畫','清新手繪','立體黏土']},
     {id:'color',title:'選重點色',hint:'拖拉滑桿調出你要的顏色，或點下面的常用色',type:'color',options:COLORS.map(c=>({label:c[0],value:c[1],sw:c[1]}))},
@@ -983,7 +990,7 @@ footer a{color:inherit}
     const T=st.type!==''?TYPES[+st.type]:null, v=st.f||[];
     const lines=[];
     lines.push(T?T.ratio:'\u0003比例\u0004');
-    lines.push(`${V('style','風格')}風格，重點色 ${V('color','色碼')}`);
+    lines.push(`${V('style','風格')}${/風格$/.test(get('style'))?'':/風$/.test(get('style'))?'格':'風格'}，重點色 ${V('color','色碼')}`);
     if(!T) lines.push('\u0003標題與內容\u0004');
     else if(+st.type===1) lines.push(`大標題「活動通知」，下方清楚列出：${T.f[0][0]}「${F(v[0],T.f[0][0])}」、${T.f[1][0]}「${F(v[1],T.f[1][0])}」、${T.f[2][0]}「${F(v[2],T.f[2][0])}」`);
     else lines.push(`大標題用「${F(v[0],T.f[0][0])}」，下方列出${T.f[1][0]}「${F(v[1],T.f[1][0])}」、${T.f[2][0]}「${F(v[2],T.f[2][0])}」`);
@@ -1044,7 +1051,7 @@ footer a{color:inherit}
   ],build:({st,get,V})=>{
     const hex=get('col'), nm=(COLORS.find(c=>c[1]===hex)||[])[0];
     const col=hex?'\u0001'+(nm||hex)+'\u0002':'\u0003主色\u0004';
-    return `對象${V('aud','對象')}，${V('sty','風格')}風、${col}配色，重點${V('foc','內容重點')}。`;
+    return `對象${V('aud','對象')}，${V('sty','風格')}${/[風感]$/.test(get('sty'))?'':'風'}、${col}配色，重點${V('foc','內容重點')}。`;
   },next:({get})=>{const t=get('topic')||'這個營隊',a=get('aud')||'會員',ytk='食農教育 '+(NB_YT[t]||t.replace(/營隊|一日營|體驗營|探索營|兩天一夜/g,''));return {badge:'先做',head:'生成簡報前，先在對話區問這三輪，存成記事',askT:'問答三輪（依簡報大綱）',addT:'應補充資料（加入來源）',
     ask:[`Q1：根據來源，整理「${t}」的營隊目標和 3 個核心學習重點，並標出出處。`,`Q2：依照「開場、主題活動、分組實作、成果分享」的簡報大綱，排出適合${a}的活動流程與時間。`,`Q3：列出這個營隊的安全守則、雨天備案和要準備的材料，並標出出處。`],
     add:[{t:'中華民國四健會協會「農水文化及水田 › 教材推廣」的參考教案'},
